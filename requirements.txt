@@ -1,0 +1,8 @@
+beautifulsoup4
+cryptography
+fastapi
+pydantic
+psycopg[binary,pool]
+python-dotenv
+requests
+uvicorn
