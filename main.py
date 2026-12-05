@@ -138,9 +138,9 @@ app = FastAPI(
     title="Case Management System API",
     version="2.0",
     lifespan=lifespan,
-    docs_url=None,
+    docs_url="/docs",
     redoc_url=None,
-    openapi_url=None,
+    openapi_url="/openapi.json",
 )
 if (FRONTEND_DIST / "assets").is_dir():
     app.mount(
