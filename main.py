@@ -439,8 +439,14 @@ def user_frontend():
 
 @app.get("/admin.html", include_in_schema=False)
 def admin_frontend():
+    admin_file = BASE_DIR / "admin.html"
+    if not admin_file.is_file():
+        raise HTTPException(
+            status_code=404,
+            detail="The admin web interface is not deployed.",
+        )
     return FileResponse(
-        BASE_DIR / "admin.html",
+        admin_file,
         headers={"Cache-Control": "no-store"},
     )
 
