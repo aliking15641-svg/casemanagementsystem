@@ -142,11 +142,12 @@ app = FastAPI(
     redoc_url=None,
     openapi_url=None,
 )
-app.mount(
-    "/assets",
-    StaticFiles(directory=FRONTEND_DIST / "assets", check_dir=False),
-    name="frontend-assets",
-)
+if (FRONTEND_DIST / "assets").is_dir():
+    app.mount(
+        "/assets",
+        StaticFiles(directory=FRONTEND_DIST / "assets"),
+        name="frontend-assets",
+    )
 
 
 @app.middleware("http")
@@ -428,10 +429,11 @@ def load_case_proceedings(
 def user_frontend():
     index_file = FRONTEND_DIST / "index.html"
     if not index_file.is_file():
-        raise HTTPException(
-            status_code=503,
-            detail="Build the React frontend with `cd frontend; npm run build`.",
-        )
+        return {
+            "service": "Case Management System API",
+            "status": "ok",
+            "health": "/api/v1/health",
+        }
     return FileResponse(index_file)
 
 
